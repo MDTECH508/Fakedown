@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FakeX Downloader | Bel Bagay</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --accent: #00f2fe;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p { opacity: 0.8; margin-bottom: 30px; }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .cat-item {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cat-item:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .storage-option {
+            margin: 20px 0;
+            text-align: left;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 0.7rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>FakeX</h1>
+    <p>Telechaje videyo pi rapid la</p>
+
+    <div class="category-grid">
+        <div class="cat-item">TikTok</div>
+        <div class="cat-item">Instagram</div>
+        <div class="cat-item">YouTube</div>
+        <div class="cat-item">Facebook</div>
+    </div>
+
+    <div class="input-group">
+        <input type="text" placeholder="Kole lyen videyo a isit la...">
+    </div>
+
+    <div class="storage-option">
+        <label>
+            <input type="checkbox" id="phoneStorage"> 
+            Èske w vle anrejistre dirèkteman sou espas telefòn ou?
+        </label>
+    </div>
+
+    <button onclick="download()">TELECHAJE KOUNYE A</button>
+
+    <footer>&copy; 2024 FakeX Downloader - Tout dwa rezève</footer>
+</div>
+
+<script>
+    function download() {
+        const link = document.querySelector('input').value;
+        const onPhone = document.getElementById('phoneStorage').checked;
+        
+        if(link === "") {
+            alert("Tanpri mete yon lyen!");
+        } else {
+            alert("Preparasyon telechajman an ap fèt...\n" + (onPhone ? "Videyo a pral sove nan Galeri telefòn ou." : "Videyo a ap trete."));
+        }
+    }
+</script>
+
+</body>
+</html>
